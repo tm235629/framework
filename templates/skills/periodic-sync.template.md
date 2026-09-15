@@ -146,19 +146,25 @@ cited, flagged items at the top) and refresh catalogs with `{walker-tool}` (writ
   an ISO date.
 - Cite ported artifact paths from Step 2 when referencing documents.
 
-## Step 4 — Two-audience roll-up
+## Step 4 — Roll-up (one circulated file, delta-first)
 
-Read the three roll-up Standards before writing: `{distribution-standard}` (formatting/structure),
-`{sync-schema}` (extraction, action-item voice, carryover/age-out, the two layouts), and the master
-`{sync-template}` (the public skeleton). **Build from the master template, not from last period's roll-up**
-— apply the carryover/age-out rules to decide what survives.
+Read `{sync-schema}` (judgment rules only — everything mechanical is enforced by the lint) and the master
+`{sync-template}` (the skeleton). Input = the **delta digest** produced by the delta collector for the
+window (`{deltas-collector} --since <window start> --digest`) plus last period's published roll-up (frames
+and pointers). Start from the **seeded draft** (last period's cells rewritten to the carry form by the seed
+script), not from the template and not from a copy of last period.
 
-Build **two** files in the period folder `{period-folder}`, per `{sync-schema}`:
-- **Private / working** — comprehensive **company-first** version (one entry per partner, named owners,
-  source column, `>` action items, internal notes OK). Built first.
-- **Public / shareable** — pivot the private file into the schema's category-first layout (classify each
-  entity into a group; merge context + phase into a terse status; drop owner-source and action items —
-  those go to Step 6). **This is what the dashboard surfaces**, so it must stay shareable.
+Build **one** file in the period folder `{period-folder}`, per `{sync-schema}`:
+- Category-first layout; each entity row = `**Name**<br>*descriptor*` · Status · Last engagement · Date.
+- **Status cell** = one frame clause (the stable engagement definition) + 0–4 bullets that carry ONLY what is
+  new in the window / changed / committed inside the next few weeks + an optional `full state: <period> report`
+  pointer to the last report holding the complete state. Every bullet corresponds to a delta record.
+  Provenance and internal-only remarks travel as HTML comments inside the cell (`<!-- src: … -->`,
+  `<!-- internal: … -->`) — invisible in the rendered file and stripped by the PDF renderer.
+- A row with no window source keeps the seeded carry form (`<frame> • unchanged since <date> — full state:
+  <period> report`) or moves to the backlog. Repeating last period's bullet is a lint FAIL, not a style choice.
+- No private/working file, no `>` action items (→ delta `action` seeds feed Step 6), no commitment-baseline
+  rows (→ entity frontmatter), no `Source` column. **This is what the dashboard surfaces.**
 
 Update the corresponding **timeline** doc(s) per `{distribution-standard}`, and **reconcile the events
 file** (the dashboard calendar + `{state-file}` source) with this period's events table — add / re-date /
@@ -171,9 +177,18 @@ priorities only in the direction section, workstream initiatives go in operation
 
 ## Step 4b — Roll-up QA gate (finalize only; mandatory)
 
-Run the full pre-publication QA checklist from `{sync-schema}` against the **public** file only. Output the
-QA report inline in the schema's report format (including the carryover audit). Fix any fails and re-check
-before Step 5. Surface `[needs review]` items to the user.
+1. Render the draft to scratch (`node {pdf-tool} --draft <period> --out <scratch>/draft.pdf`), then
+   `{sync-lint} "<draft>" --prev auto --pdf <scratch>/draft.pdf --strict` first (0 tokens): structure, taxonomy,
+   cell contract, week-over-week repetition, provenance comments, visible file names, events mirror, sizes incl.
+   the page count, to-do contract. The gate is pass / fail / unassessable and `--strict` exits non-zero for both
+   fail and unassessable — every UNASSESSABLE is work, not green; `--allow-unassessable <check,…>` is the only
+   bypass, for an input that genuinely cannot exist this run, never for a FAIL.
+2. Judgment items only (classification, per-clause dating on the cells the lint flagged, direction dedup,
+   carryover truth): in the main loop when it runs the strongest model in a fresh, small-context session
+   (read budget = the draft + the lint report, ≤ 3 turns, fixes applied directly); otherwise ONE bounded
+   verifier that applies its own fixes and returns structured residuals. No second recheck round, no
+   residual-applier agent. Record the branch in the run-cost row.
+3. Re-run the lint; publish only at 0 FAIL. Paste the lint's gate + carryover lines into the run summary.
 
 ## Step 5 — Meeting recordings
 

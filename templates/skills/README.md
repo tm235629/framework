@@ -77,6 +77,7 @@ Every `{curly-brace}` marker names the manifest path it resolves from. The recur
 | `{derived-status-enum}` | `vocab.derived_contact_status` (DERIVED AT EXTRACT, never stored) | `active`/`idle`/`dormant`/`uncontacted` |
 | `{contacts-json}` · `{contacts-tool}` · `{contacts-rebuild-tool}` | the derived contacts layer + its tools | `contacts.json` · `kb-contacts` (extract) · the gated register rebuild |
 | `{walker-tool}` · `{indexer-tool}` · `{extractor-tool}` · `{state-tool}` · `{audit-tool}` · `{fixer-tool}` · `{pdf-tool}` | the instance's wired B-library | `mot-walker.exe` · `kb-index` · `kb-extract` · `tracker-status` · `kb-audit` · `drift-fix` · `sync-report-pdf` |
+| `{deltas-collector}` · `{sync-lint}` · `{seed-tool}` · `{after-steps}` · `{run-costs}` | the delta ledger + lint-first gate + chained tail (session 8, 2026-09-05) | `deltas-collect.py` · `sync-lint.py` · `seed-next-week.py` · `after-steps.ps1` · `run-costs.py` |
 
 ## Filling a skill template for a new instance
 

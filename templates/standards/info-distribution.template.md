@@ -35,11 +35,12 @@ staff are `{company-slot}`s; the three-view model is generic.
 
 - **Purpose:** snapshot of ALL active items at one point in time — the "current state" view.
 - **Cadence:** **`{cadence}`** (`cadence.sync_period`), published on **`{publish-day}`** (`cadence.publish_day`).
-- **Two files** per period (full layout + QA gate in [output-schema.template.md](output-schema.template.md)):
-  - **Public** — category-first: sections organised by product category (aligned to `{verticals}`), entities
-    as rows. The only file circulated; the only one rendered to dashboard + PDF. No action-item blockquotes.
-  - **Private/internal** — entity-first: one entry per partner, with named owners + `>` action items. Built
-    first; not shared.
+- **One file** per period (cell contract + QA gate in [output-schema.template.md](output-schema.template.md)):
+  category-first — sections organised by product category (aligned to `{verticals}`), entities as rows; each
+  Status cell = frame + delta bullets + `full state:` pointer, provenance as HTML comments. The only file
+  circulated; rendered to dashboard + PDF. No action-item blockquotes (delta `action` seeds feed the to-do),
+  no commitment-baseline rows (they live in entity frontmatter). *(The private entity-first working file is
+  retired — session 8, 2026-09-05.)*
 - **Structure (both):** `{section-order}` — a strategy/direction section → events → the category/entity
   sections → a general narrative. Same structure every period.
 - **Update when:** feed relevant new information into the **upcoming** period's sync, following the existing

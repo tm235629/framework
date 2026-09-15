@@ -32,20 +32,13 @@ filled-in content in here.
 |---|---|
 | Orientation / the B/C/A model | [README.md](README.md) |
 | The architecture (6 layers, the B→C→A ladder, the manifest, drift loop, federation) | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| **Live state + decisions — read FIRST when resuming** | [DECISIONS.md](DECISIONS.md) |
+| **Status / live state + decisions — read FIRST when resuming** | [DECISIONS.md](DECISIONS.md) — "Current state" block at the top |
 | The idealized setup pipeline + bifurcations | [bootstrap/SETUP_SEQUENCE.md](bootstrap/SETUP_SEQUENCE.md) |
 | **Stand up a NEW instance — the ENTRY POINT, pick the path** | [bootstrap/teammate.md](bootstrap/teammate.md) (same-company) · [greenfield](bootstrap/greenfield.md) · [brownfield](bootstrap/brownfield.md) · [new-company](bootstrap/new-company.md) |
 | Run / reference the B-library tools | [tooling/TOOLS.md](tooling/TOOLS.md) |
 | The manifest (C→B contract) + a worked example | [tooling/config.schema.json](tooling/config.schema.json) · [tooling/manifest.example.json](tooling/manifest.example.json) |
 | A concrete build increment | [slices/](slices/) — `drift-detection/` = sensor + actuator, built on the reference instance |
 | Framework-level lessons (graduate into templates) | [Learnings/](Learnings/) |
-
-## Status (2026-07-02)
-**Foundation complete & validated against the reference instance (MetaOptics / MOT = Instance Zero).** Built:
-the manifest + full B-library (`tooling/`, incl. `kb-entities`/`kb-focus`), all **six** template families
-(`templates/`), the drift control-loop, the migration kit (`migration/`), the four bootstrap runbooks + docs
-suite, and the generalization pass (vendor-neutral, gitignored instance data). Repo exported to git (last commit
-2026-06-29). **Next milestone:** the first real federated *teammate dry-run*. Live state in [DECISIONS.md](DECISIONS.md).
 
 > **Instance Zero note:** the filled private files live at `../_instance/{manifest.mot.json, company-seed.json, instance-zero/}` — not in this repo.
 
@@ -57,3 +50,4 @@ suite, and the generalization pass (vendor-neutral, gitignored instance data). R
 - **Exemplify the graph rules these docs preach:** every `.md` carries `description` + typed `references` (valid
   vocab only — never `parent`/`child`, containment is free; define each edge once).
 - File changes follow the reference instance's three autonomy tiers; record decisions in `DECISIONS.md`, lessons in `Learnings/`.
+- **Mirror rule (D6):** any change to an instance's process surface (skills, pipeline steps, scripts, standards, cadences) is reflected here in generalized form in the same session — a `DECISIONS.md` session block at minimum, template/slice updates where a proven artifact exists. The instance's pipeline commits the mirror as the last link of its mechanical tail (no push) — write the entries before that call.

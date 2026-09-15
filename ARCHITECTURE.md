@@ -187,6 +187,43 @@ hold are company-specific.
    into binding Standards. The mechanism by which both a company instance *and this framework itself*
    self-document and improve. (This framework keeps its own loop at `Learnings/`.)
 
+### 6a. Component classes added since v0.1 (mirrored from the reference instance)
+
+Additive to the six layers above — each is a *class* of component the reference instance proved after
+this document's first draft, recorded here so the layer list stays a complete map. Decisions are in
+[DECISIONS.md](DECISIONS.md); the deterministic ones are indexed in [tooling/README.md](tooling/README.md).
+
+- **Layer 2 — a gate has three outcomes.** Every mechanically-checkable rule of a Standard is enforced by
+  a lint that runs *before* any model verifier and returns `pass` / `fail` / `unassessable`, with the
+  strict exit code non-zero for the last two. An UNASSESSABLE check is work, not green; the Standard keeps
+  only the judgment rules, and its rationale moves to an appendix. (S22, S33)
+- **Layer 1/4 — the delta ledger.** A fact is authored **once**, in the first place it is written (the
+  source summary's frontmatter), and a collector distributes it to every consumer. N agent paraphrases of
+  one fact are a data-model failure, not a style problem. (S20)
+- **Layer 4 — a deterministic tail, not a turn per script.** The mechanical end of a pipeline run is one
+  chained call with per-step timing that stops on the first error, because every orchestrator turn replays
+  the whole main-loop context. Routing of model vs script vs which model is a published table the workflow
+  reads, and the run meters itself including cache reads and the main loop. (S23, S24, S44, S53)
+- **Layer 4 — ingest digests and the pre-publish re-scan** bracket the ingest step: a deterministic
+  unroll pass in front of the readers (quoted history is primary evidence), a re-scan behind them that
+  fails on any window item no summary cites. (S21, S43)
+- **Layer 5 — the read-only projection.** Beside the operator dashboard (markdown source of truth, one
+  content-keyed write-back overlay) sits a **second build of the same component tree** behind one
+  compile-time flag, fed by a **redacted snapshot** of the derived layer and served GET-only: a viewer can
+  search and filter but there is no route to the source of truth *by construction*. It is published and
+  started by the pipeline's tail, host-gated, with redaction enforced by a self-check that fails the run.
+  (D-2026-09-14, S55)
+- **Layer 5 — unattended maintenance.** Freshness side-effects that need no reasoning (catalog walk,
+  drift audit, state regen) run as a scheduled deterministic bundle under a run-lock, with a heartbeat
+  written **off** the synced tree so a silently-dead task surfaces loudly. (S12)
+- **Layer 6 — recall, not just capture.** The learnings loop is only half a loop while it is write-only:
+  entries carry closed-vocab `applies_to:` tags and a recall command returns the ones tagged for a stage,
+  injected into agent prompts as "prior learnings — verify still current", never as constraints. (S11)
+- **Cross-layer — intake routes before it reads.** Any drop-zone pipeline begins with a deterministic
+  router (`fast-path` / `duplicate` / `full-route`) that owns the move, so an item arriving already
+  prepared is verified mechanically and never re-derived; external preparers prepare, they never file.
+  (S48)
+
 ---
 
 ## 7. What we are idealizing (the reference instance's process was not ideal)

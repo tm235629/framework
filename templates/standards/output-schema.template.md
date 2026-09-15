@@ -1,5 +1,5 @@
 ---
-description: Generalized output-schema contract for the periodic report — the public (category-first) vs internal (entity-first) layouts, source-extraction rules, the anonymisation pivot, the carryover/age-out gate, and the pre-publication QA checklist. Mechanism only; verticals, staff, cadence, and tier scale are {company-slot}s from the manifest.
+description: Generalized output-schema contract for the periodic report — one circulated category-first file (delta-first Status cells, provenance as inline comments; the internal entity-first layout is retired), source-extraction rules, the anonymisation pivot, the carryover/age-out gate, and the pre-publication QA checklist. Mechanism only; verticals, staff, cadence, and tier scale are {company-slot}s from the manifest.
 references:
   - path: tooling/config.schema.json
     type: standard
@@ -18,9 +18,20 @@ tags: [framework-meta]
 # Output-schema contract — the periodic report
 
 What goes **into** a periodic-sync entry, how it is extracted from sources, how owners are anonymised, how
-stale rows age out, and the QA gate run before publication. The report ships as **two files** — an
-entity-first **internal** working file (built first) and a category-first **public** file (the only one
-circulated). Verticals, staff, cadence, and tier scale are `{company-slot}`s; the schema is generic.
+stale rows age out, and the QA gate run before publication. The report ships as **one file** — the
+category-first circulated report (the internal entity-first working file is retired; see the v2 note
+below). Verticals, staff, cadence, and tier scale are `{company-slot}`s; the schema is generic.
+
+> **v2 note (single file, delta-first — session 8, 2026-09-05).** Where §B/§C/§J below describe an internal
+> layout, a pivot or a `Source` column, read them as the retired v1 mechanism. Current contract: a Status cell
+> is `<frame><br>• <bullet>…<br>• full state: <period> report<!-- src: a; b -->` — one frame clause (≤ 140
+> chars), 0–4 bullets (≤ 120 chars) that carry only what is new / changed / committed inside the next few
+> weeks, an optional pointer to the last report holding the full state, provenance and internal-only remarks
+> as HTML comments (stripped by the PDF renderer). Rows without a window source use the seeded carry form
+> (`unchanged since <date> — full state: <period> report`) or move to the backlog. Repeating a previous
+> period's bullet is a lint FAIL; the commitment-baseline row lives in entity frontmatter; action items
+> come from delta `action` seeds. All mechanical rules are enforced by a lint script consuming the
+> extractor's per-period JSON; this schema keeps the judgment rules.
 
 > **Colleague-facing, not a notebook.** The public report carries **no** source citations and **no** internal
 > staff names — provenance lives in each row's `Date` column and is reconstructed from source when needed.
@@ -144,12 +155,13 @@ organised by **product category** (aligned to `{verticals}` and their focus grou
 - **Dropped from public:** the commitment-baseline (e.g. NDA) row, the `Source` column, all standalone
   activity rows (folded into Status), all `>` action items (→ the to-do list). Idle entities → a backlog table.
 
-### Generation order (internal → public)
+### Generation order (v2: seed → deltas → lint)
 
-Build the internal file first, then: (1) classify each entity into one category group; (2) merge
-`Context` + `Project phase` → `Status`; (3) carry `Last engagement` + its `Date`; (4) drop the baseline row,
-`Source` column, activity rows, and action blockquotes; (5) **neutralise** — strip `{staff}` names and
-confidence/owner flags; (6) run the QA gate (§G) on the public output only.
+(1) The seed script rewrites last period's cells to the carry form; (2) the delta collector produces the
+window digest (the only bullet source); (3) the author replaces carry forms with frame + delta bullets +
+pointer where the digest has entries, demotes idle rows to the backlog; (4) `{sync-lint} --strict` gates;
+(5) the bounded judgment pass fixes what the lint flagged; (6) publish at 0 FAIL, then re-seed.
+*(v1 order — internal file first, then pivot/neutralise — retired.)*
 
 ---
 

@@ -87,12 +87,7 @@ framework/               ← the repo root (in the MetaOptics Drive: __Framework
 
 ## Status
 
-**Foundation complete & validated (2026-06-22).** Every layer was built *additively* and validated against
-MOT (Instance Zero): the manifest reproduces MOT's graph / extract / catalog / drift tools from itself alone;
-the drift control-loop (sensor + actuator, wired into mot-sync), the focus-detector, the full `templates/`,
-and the `migration/` kit are in place. **MOT is a clean reference instance** — all 6 replication-blockers
-closed (tracked in the reference instance's private gap-analysis, not shipped with the framework core).
-
-**Not yet done:** the first real **federated teammate dry-run** (the four per-path bootstrap runbooks and the
-B-library tools index are now in place — see [bootstrap/](bootstrap/) and [tooling/TOOLS.md](tooling/TOOLS.md)).
-Live state + open follow-ups in [DECISIONS.md](DECISIONS.md).
+Lives in [DECISIONS.md](DECISIONS.md) — the "Current state" block at the top is the single status
+narrative (what's built, next milestone, named-not-built items), followed by the decision history and
+open follow-ups. This hub stays static and never narrates mutable state (the same rule
+`templates/instruction/root-AGENT.template.md` prescribes for every instance hub).
