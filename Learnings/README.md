@@ -26,6 +26,12 @@ lessons. A lesson here is *general* — it should change how the **next instance
 - Qualification gate: *if it won't change how the next instance is built, it isn't a framework learning.*
 - Cap 2–3 per session. Promotion review: monthly (see DECISIONS O6).
 
+**Recall tagging (S11).** A log nobody re-reads is not a feedback loop, so recall is mechanical rather than
+remembered: every topic file carries an `applies_to:` frontmatter list of **stage tokens** (the pipeline
+stages, skills or task archetypes its entries bear on), and a recall command selects the topic files whose
+tokens match the task at hand and surfaces their bullets at task time — before the work, not after. Tokens
+come from a fixed vocabulary; an entry with no applicable stage is a sign it fails the qualification gate.
+
 ## Topics (seeded from the MOT analysis, 2026-06-21)
 
 ### replication-order

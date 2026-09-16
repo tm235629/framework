@@ -78,6 +78,9 @@ grammar, and junk patterns. Above the adapter seam this step is source-agnostic.
   is not older than the newest matching source timestamp; if a later reply exists, fold it in and move the
   filename date forward.
 - Group by conversation thread (normalize subjects per the adapter's reply/forward-prefix + ticket rules).
+- **Digest pre-pass (mandatory):** run `{digest-tool}` over the window first — markup-stripped, quote-unrolled,
+  **one digest per conversation**, with messages that exist only inside a quoted chain marked as such so they
+  are visible to the reader; every downstream reader reads digests, never the raw items.
 - Write/update per-thread summaries in the adapter's summary location.
 
 **Frontmatter on every summary (required).** Each `.md` begins with `{required-fields}` frontmatter:
@@ -139,7 +142,14 @@ cited, flagged items at the top) and refresh catalogs with `{walker-tool}` (writ
 ## Step 3 — Refresh per-entity overviews
 
 - Read `{quality-standard}` + `{style-standard}` before editing any entity `Overview`.
-- For each input, identify the affected project(s) from the project index.
+- **Mechanical touch first, writers only where needed.** Run `{deltas-collector}` in last-activity-touch mode:
+  it refreshes each entity's last-activity line idempotently and additively (prepend the newest delta with its
+  date and source, keep the prior content behind a `Prior:` marker — never overwrite a writer's history), and
+  labels every entity in the digest **writer needed** (a material delta kind — order, agreement, decision,
+  quotation, milestone, issue, proposal, shipment, payment; a specification fact counts on the top entity tiers
+  — or a top-tier entity) or **not needed**. Dispatch an Overview writer only for the needed set; the
+  not-needed set is covered by the mechanical line alone, and both counts are reported per run.
+- For each input in the needed set, identify the affected project(s) from the project index.
 - Update the entity `Overview` per the quality Standard (concrete data, source citations, current-state
   upkeep). Respect its TL;DR head — update the `{tldr-keys}` bullets when status, next milestone, last
   activity, or blockers change; keep the date-anchored key (`{tldr-keys}.date_anchored_key`) leading with
@@ -269,15 +279,30 @@ extract — the sync never writes a status into the register.
 
 ## After all steps
 
-1. Run the **ingest-cleanup sub-skill** inline on the window just processed.
-2. Update the instance's processing/recording trackers.
-3. Regenerate `{state-file}`: `{state-tool}` (write-state mode).
-4. Regenerate the graph index: `node {indexer-tool}`.
-5. Refresh catalogs: `{walker-tool}` (write + prune).
-6. Regenerate the derived data layer: `node {extractor-tool}` (parses the new roll-up, to-do, Overview
-   TL;DRs, and events into the dashboard JSON). If extract reports parse warnings, fix the **source**
-   formatting — the roll-up format is the contract, not the extractor.
-7. Render the PDF (finalize only): `node {pdf-tool}`.
+Run the **ingest-cleanup sub-skill** inline on the window just processed, then everything else as **ONE
+chained mechanical tail** (`{tail-script}`) — a single call, logged with timing, stopping on the first
+error, with a dry-run switch. Never a hand-run list: a step that must be remembered is a step that drifts.
+In order:
+
+1. **Pre-publish re-scan** — `{rescan-tool}`: re-run the window scan against the Step-1 baseline and fail on
+   any window item that arrived late or is cited by no summary (junk list excluded).
+2. **Ledger appends** — processing/recording/provenance rows via the append-only write gate.
+3. **State regen** — `{state-tool}` (write-state mode).
+4. **Graph index** — `node {indexer-tool}`.
+5. **Catalog walk** — `{walker-tool}` (write + prune).
+6. **Cost row** — `{cost-tool}`: per-workflow/agent metered, cache and orchestrator usage appended to the
+   run-cost ledger, idempotent on period + batch.
+7. **Delta collection** — `{deltas-collector}`: ledger + digest, Overview activity lines, event candidates,
+   to-do seeds, over the widened window when late items were processed.
+8. **Extract** — `node {extractor-tool}` (parses the new roll-up, to-do, Overview TL;DRs and events into the
+   dashboard JSON). If extract reports parse warnings, fix the **source** formatting — the roll-up format is
+   the contract, not the extractor.
+9. **Render** (finalize only) — `node {pdf-tool}`.
+10. **Projection publish** — `{projection-tool} publish`: build-if-stale, redacted snapshot, self-check.
+11. **Projection start** — `{projection-tool} start`: host-gated and idempotent; a no-op off the configured
+    host or when a server already answers.
+12. **Mirror commit** — commit the framework mirror repo when its tree is dirty (message keyed by period +
+    batch, no push, a switch to hold it). A clean tree logs and passes.
 
 `{state-file}` is auto-generated — never hand-edit it, and never write a "Current Status" narrative back
 into `{hub-file}`. If the state tool misses something the user needs, add an attention-flag computation to

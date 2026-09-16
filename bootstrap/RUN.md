@@ -38,6 +38,26 @@ node_kind: topic
 
 ---
 
+## 1b. Host prerequisites
+
+Check these on the target machine **before** Step 2 — each one fails late and confusingly otherwise.
+
+- **Node (current LTS)** on the machine that runs the `kb-*` tools, and in particular on the machine that
+  **serves the read-only projection** — the projection's bundle is built there, so a host without Node can
+  publish a snapshot but never rebuild the view. Confirm the interpreter is on `PATH` for the shell the
+  chained tail actually runs in, not only for an interactive login shell.
+- **Python 3.12+**, and the pipeline scripts stay **stdlib-only** — no third-party frontmatter/YAML parser is
+  assumed. Tools that prefer such a parser must degrade to the built-in fallback, and every validator
+  **coerces the fallback's types** (the fallback yields strings where a real parser yields ints, dates and
+  booleans) so a host without the optional package does not fail 100% of items (S54). Exercise each validator
+  once with the fallback forced.
+- **PowerShell 5.1 syntax constraints** where the chained mechanical tail is a PowerShell script: no `&&` /
+  `||` chain operators (use `A; if ($?) { B }`), no ternary / null-coalescing / null-conditional operators,
+  no un-indented-closing-delimiter mistakes in here-strings, and avoid redirecting a native executable's
+  stderr inside the script. Write the tail for 5.1 unless a newer shell is a stated prerequisite.
+
+---
+
 ## 2. Stand up an instance (teammate path)
 
 Run on the **target** person's machine. `<DRIVE>` = their Drive root (e.g. `C:/Users/<them>/OneDrive - <Your Company>`). Forward slashes throughout.

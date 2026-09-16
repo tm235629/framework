@@ -34,7 +34,7 @@ slot — never inlines.
 
 | Template | Archetype | Generalizes (MOT) | Niche helpers it deliberately excludes |
 |---|---|---|---|
-| [periodic-sync.template.md](periodic-sync.template.md) | **the periodic-sync orchestrator** — ingest → per-thread/meeting summaries → port by placement rules → refresh per-entity overviews → two-audience roll-up + QA gate → to-dos → regenerate derived indexes (+ a drift sweep, + an optional outreach-cadence step) | `mot-sync` | — |
+| [periodic-sync.template.md](periodic-sync.template.md) | **the periodic-sync orchestrator** — ingest → per-thread/meeting summaries → port by placement rules → refresh per-entity overviews → a single circulated delta-first roll-up behind a lint-first QA gate (mechanical checks pass before any judgment pass, D-2026-09-05) → to-dos → regenerate derived indexes (+ a drift sweep, + an optional outreach-cadence step) | `mot-sync` | — |
 | [ingest-cleanup.template.md](ingest-cleanup.template.md) | **the safe-janitor** — stage adapter junk to a review folder, flag borderline, dedupe recurring assets; never deletes | `email-cleanup` | — |
 | [meeting-ingest.template.md](meeting-ingest.template.md) | **the meeting-ingest** — raw transcript+frames → speaker-ID'd, QA'd meeting summary → overview/sync feed (sub-skill of periodic-sync) | `video-process` | `clip` (web-clip cutter) |
 | [drift-fix.template.md](drift-fix.template.md) | **the drift-fix actuator** — read-only audit → dry-run → gated tier-1 auto-fix → tier-2/3 decision list → re-audit | `drift-fix` | — |
@@ -46,10 +46,14 @@ slot — never inlines.
 them into the cadence behind the same guard. An instance without a contact register ships neither and skips
 Step 8 entirely.
 
-**Out of the core (named, not built here).** The niche helpers stay instance-local: `clip` (cut
-web-efficient looping clips from source video for the website) and `web-qa` (drive the public site in a
-browser to walk flows / check responsive). They are company-product utilities, not the reusable
-knowledge-OS workflow, so they are **not** generalized into this library.
+**Out of the core (named, not built here).** Per the accounting rule (S56), every instance skill is named
+here in exactly one column — generalized (above), named-not-built, or instance-local.
+
+| Archetype | Status | Generalizes | Why not built here (yet) |
+|---|---|---|---|
+| **the intake-router** — drop-zone → deterministic Step-0 router (`fast-path` / `duplicate` / `full-route`) → per-item enrichment for the routed set only → filing inside the periodic cadence; external preparers prepare, never file (S48/S56) | named, not built | `literature-intake` | The router is mostly deterministic script; the template is deferred until a second instance defines its item type and sidecar schema. |
+| `clip` — cut web-efficient looping clips from source video | instance-local | — | Company-product utility, not knowledge-OS workflow. |
+| `web-qa` — drive the public site in a browser to walk flows / check responsive | instance-local | — | Company-product utility, not knowledge-OS workflow. |
 
 ## The {company-slot} convention (recurring slots these skills use)
 

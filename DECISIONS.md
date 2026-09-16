@@ -20,27 +20,31 @@ Append-only-ish: when an OPEN item is resolved, mark it DECIDED with the date an
 the history. Each open item carries a **recommended default** so the framework can proceed even without a
 ruling (minimize-A applies to our own process too).
 
-## Current state (updated 2026-08-19)
+## Current state (updated 2026-09-16)
 
-> **Latest session (7, 2026-08-19):** Instance Zero's weekly-finalize decision pass landed two general
-> decisions — S17 (evidence-state working rules for bilateral instruments: when a counterparty-dependent
-> fact cannot be verified, record an explicit conditional rule keyed to an observable signal instead of a
-> point claim) and S18 (a multi-role partner gets ONE operations-side home entry; the sales exposures it
-> fronts are broken out as their own sales entries — the status-board extension of "location ≠ owner").
-> Amended 2026-08-20 with S19 (anti-accumulation guards — reference-don't-carry, numeric length guard,
-> mechanical idle-demotion — must be hard checks; repeated operator feedback = the guard was advisory).
+> **Through session 12 (2026-09-15).** The periodic pipeline is now delta-first and gated end to end:
+> the roll-up is a **single circulated file in format v2** with a **lint-first QA gate** — every mechanical
+> check runs before any judgment pass and `unassessable` is not a pass (S33, D-2026-09-05). Under it sit a
+> **deltas ledger** (summaries carry a `deltas:` block; a collector fans it out to the author digest, the
+> per-entity overviews, the events candidates and the to-do seeds — S20) and **thread digests** (an
+> HTML-stripped, quote-unrolled digest per conversation that exposes quoted-only messages; readers never
+> touch raw items — S21).
 >
-> **Session (6, 2026-07-23):** an 87-file literature-intake drop (58-agent fan-out) landed two
-> general decisions — S15 (controlled-vocab extension is a legitimate tier-1 intake action when a coherent
-> off-theme cluster crosses ~5 items; sanction a fixed extended list in the fan-out prompt) and S16 (dedup
-> is a three-axis check: content-hash + exact-key + resolved-identity, not a DOI lookup). Skill category set
-> extended by three (`optical-manufacturing`, `metrology-characterization`, `mechanics-structural`).
+> Around the pipeline: a **read-only projection** of the operator dashboard — second build of the same
+> components, redacted snapshot, GET-only server, host-gated lifecycle, last two links of the mechanical
+> tail (D-2026-09-14 + S55); a published **model/effort table** the workflow reads per stage instead of
+> per-call judgment (S53); a **local-model shadow pre-filter** for the cheapest closed-set classification,
+> guarded and never the classifier of record (S57); **mechanical freshness first** — the collector touches
+> last-activity idempotently and labels each entity *writer needed / not needed*, so agents are dispatched
+> only where a delta can change the frame (S59); **index-first derived reads** — a second consumer of the
+> raw store reads the ingest index and falls back to raw files only for what the index lacks (S60); and the
+> **mirror commit as a link of the mechanical tail**, so this log cannot drift by omission (S61).
 >
-> **Session (5, 2026-07-22):** Instance Zero's pipeline-optimization audit landed four general
-> decisions — D6 (process changes must be mirrored here, standing rule), S11 (learnings **recall**
-> harness — O6's real gap), S12 (script-only maintenance cadence + heartbeat/run-lock — O8 made
-> concrete), S13 (append-only-ledger write gate — O10 extended), S14 (periodic-sync orchestration
-> profile + the sunset rule). Template/tooling extraction of S11–S14 pending per D5.
+> Earlier sessions remain in their own blocks below (S11–S19 process/guard rules, S15–S16 and S48/S54/S56
+> intake rules, S39–S47 orchestration and status-board rules, S49–S52 recording pipeline).
+>
+> - **Next milestone:** the first real federated **teammate dry-run**; template/tooling extraction of
+>   S11–S14 still pending per D5.
 
 ## Prior state (updated 2026-07-07; substance as recorded 2026-07-02/03)
 
@@ -388,9 +392,9 @@ Applied the same day (2026-09-09, second pass at the operator's request): S40–
 | S51 | **Frame selection is measured, not assumed** | Fixed cadence and content-change (keyframe pHash) selection are complementary — measured on seven recordings, fixed missed 7/14 and 31/47 visual states and spent 24/60 frames on a lock screen, while the hash pass collapsed slowly scrolling pages; adopt the union plus an OCR-annotated contact sheet + manifest as the reader's first artefact (plan in the instance's `Frame_Pipeline_Enhancement_Plan.md`). |
 | S52 | **A recording is not the call** | Desktop captures start and stop independently of the meeting: read the conferencing timer/clock at recording start for the unrecorded head, bound the useful length by the last speech segment, and record both in the summary's time note; sub-minute files with no speech are `SKIP empty`, no summary. |
 
-## Decided (session 9, 2026-09-14 — read-only team projection of the dashboard)
+## Decided (session 11b, 2026-09-14 — read-only team projection of the dashboard)
 
-**D-2026-09-14 — A read-only projection of the operator dashboard is a second build of the same components, fed by a redacted snapshot, served without any server logic.** When a wider audience (the team on the office LAN) should *see* the dashboard but never write to the knowledge base, do not fork the UI and do not put an authorization layer in front of the API. Instead: (1) build a second entry of the SAME component tree with one compile-time flag that hides every write action and rewrites the data URLs to static paths — one source, so a feature added to the operator view is either in both or explicitly excluded, never silently divergent; (2) generate the data the projection reads as a **redacted snapshot** of the derived layer, produced by a deterministic script with an explicit, config-driven allow/deny list (drop the operator's private artifacts — outreach drafts, evidence prose, internal remarks, provenance, unpublished weeks — and keep the shared record), written only when bytes change and **self-checked**: the run fails if a denied field survives; (3) serve the folder with a GET-only static server — there is no route to the source of truth by construction, so "cannot modify the backend" is a property of the architecture, not of a permission check; (4) hang the snapshot refresh on the pipeline's after-steps chain, *after* the final derivation pass, so the projection follows every publish at zero model cost; (5) where the audience needs a small write (marking a task done), keep it **client-local** (browser storage) with an explicit hand-off (copy as text) rather than opening a write path — the owner folds it in through the existing propagation step. The bundle is rebuilt only when a source file is newer than the built entry, the data snapshot on every run. Instance artifacts: `__Operations/Scripts/team-view.py` (`build` / `refresh` / `check` / `publish` / `serve`), `team-view.config.json`, `src/config/mode.js` (`IS_TEAM_VIEW`), `src/context/TeamDashboardContext.jsx`, `after-steps.ps1` step 9, `team-view-setup.ps1` (host registration).
+**D-2026-09-14 — A read-only projection of the operator dashboard is a second build of the same components, fed by a redacted snapshot, served without any server logic.** When a wider audience (the team on the office LAN) should *see* the dashboard but never write to the knowledge base, do not fork the UI and do not put an authorization layer in front of the API. Instead: (1) build a second entry of the SAME component tree with one compile-time flag that hides every write action and rewrites the data URLs to static paths — one source, so a feature added to the operator view is either in both or explicitly excluded, never silently divergent; (2) generate the data the projection reads as a **redacted snapshot** of the derived layer, produced by a deterministic script with an explicit, config-driven allow/deny list (drop the operator's private artifacts — outreach drafts, evidence prose, internal remarks, provenance, unpublished weeks — and keep the shared record), written only when bytes change and **self-checked**: the run fails if a denied field survives; (3) serve the folder with a GET-only static server — there is no route to the source of truth by construction, so "cannot modify the backend" is a property of the architecture, not of a permission check; (4) hang the snapshot refresh on the pipeline's after-steps chain, *after* the final derivation pass, so the projection follows every publish at zero model cost; (5) where the audience needs a small write (marking a task done), keep it **client-local** (browser storage) with an explicit hand-off (copy as text) rather than opening a write path — the owner folds it in through the existing propagation step. The bundle is rebuilt only when a source file is newer than the built entry, the data snapshot on every run. Instance artifacts: `__Operations/Scripts/team-view.py` (`build` / `refresh` / `check` / `publish` / `serve` / `start` / `stop` / `status`), `team-view.config.json`, `src/config/mode.js` (`IS_TEAM_VIEW`), `src/context/TeamDashboardContext.jsx`, `after-steps.ps1` steps 9–10 (publish, then start), `team-view-setup.ps1` (host registration).
 
 | # | Decision / deliverable | Resolution |
 |---|----------|------------|

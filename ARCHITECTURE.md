@@ -174,8 +174,9 @@ hold are company-specific.
    plus the autonomy tiers, avoid-read, and superseded conventions. Nested per-folder rule files own
    their subtree on a fixed body template.
 4. **Skills / workflows** — a master periodic-sync orchestrator (ingest → summarize → port by
-   placement rules → refresh per-entity overviews → two-audience roll-up + QA → to-dos → regenerate
-   indexes) plus ingest/cleanup/QA sub-skills. Thin procedure; substance lives in Standards.
+   placement rules → refresh per-entity overviews → a single circulated delta-first roll-up behind a
+   lint-first QA gate, where every mechanical check runs and passes before any judgment pass
+   (D-2026-09-05) → to-dos → regenerate indexes) plus ingest/cleanup/QA sub-skills. Thin procedure; substance lives in Standards.
 5. **Tooling / dashboard** — the B-library materialized: graph indexer, STATE summarizer, catalog
    walker, ref validator, PDF renderer, and an optional dashboard serving the derived JSON with
    exactly one content-keyed write-back overlay. **Markdown is always source of truth; all
