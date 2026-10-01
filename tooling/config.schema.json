@@ -47,7 +47,7 @@
                 "properties": {
                   "folder": { "type": "string", "description": "Folder name under __Projects/, e.g. 'Aquisition'." },
                   "purpose": { "type": "string", "description": "One-line role of the tier." },
-                  "naming_convention": { "type": "string", "description": "Optional folder-naming rule, e.g. the YYYYMMDD date-prefix scheme for Aquisition." },
+                  "naming_convention": { "type": "string", "description": "Optional folder-naming rule for the tier, e.g. 'bare canonical company name, one folder per entity; start date in the Overview frontmatter'." },
                   "entity_card": { "type": "boolean", "description": "Whether folders in this tier are entity/relationship cards the card extractor (kb-extract) should surface as project tiles (true for relationship tiers like Aquisition/Internal/Collaboration/Archive), vs record-only tiers whose contents are documents not entities (false for Sales/Documentation). Lets kb-extract decide card-bearing tiers from the manifest instead of a hardcoded tier list." }
                 }
               }

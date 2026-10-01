@@ -157,8 +157,8 @@ not transfer*; substitute your own customer Overviews and your own jurisdiction'
     "board / investor finance decks", "payroll & EP filings", "tax & GST filings"
   ],
   "focus_entities": [                           // the customer Overviews that drive revenue recognition
-    "__Projects/Aquisition/20250627 Bosch/Overview.md",
-    "__Projects/Aquisition/20260124 STMicroelectronics/Overview.md"
+    "__Projects/Aquisition/Bosch/Overview.md",
+    "__Projects/Aquisition/STMicroelectronics/Overview.md"
   ],
   "extra_entities": [                           // ← the seed has NONE of these; CFO-local, confidential
     { "name": "DBS Bank",            "role": "primary corporate bank",        "email": "" },

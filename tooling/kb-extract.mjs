@@ -187,7 +187,8 @@ function extractCards(index, manifestRaw) {
     const isLabel = cfg.labelNodeKinds.has(node.node_kind);
 
     const folder = path.dirname(node.id).split('/').pop();
-    // Strip a leading 6- OR 8-digit date prefix from the folder → display name.
+    // Strip a legacy 6-/8-digit date prefix from the folder → display name (back-compat;
+    // entity folders are bare names, the start date is the `first_contact` attribute).
     const name = folder.replace(/^\d{6,8}\s+/, '');
 
     // Tier: frontmatter tier (within the manifest's tier_scale) wins; else parse a

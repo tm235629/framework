@@ -103,9 +103,11 @@ function entityConfig(manifestRaw) {
   return { cardTiers, people, projectsRoot };
 }
 
-// Strip a leading 6- OR 8-digit date prefix from a folder name → display name
-// (mirrors the Aquisition "YYYYMMDD CompanyName" convention; folders without a
-// prefix, e.g. Internal/Elsoft, pass through unchanged).
+// Strip a leading 6- OR 8-digit date prefix from a folder name → display name.
+// Back-compat for instances whose tier `naming_convention` still date-prefixes
+// entity folders (the reference instance retired that scheme on 2026-09-24 in
+// favour of a `first_contact` frontmatter attribute); folders without a prefix
+// pass through unchanged.
 function stripDatePrefix(folder) {
   return folder.replace(/^\d{6,8}\s+/, '');
 }
