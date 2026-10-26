@@ -52,6 +52,7 @@ here in exactly one column — generalized (above), named-not-built, or instance
 | Archetype | Status | Generalizes | Why not built here (yet) |
 |---|---|---|---|
 | **the intake-router** — drop-zone → deterministic Step-0 router (`fast-path` / `duplicate` / `full-route`) → per-item enrichment for the routed set only → filing inside the periodic cadence; external preparers prepare, never file (S48/S56) | named, not built | `literature-intake` | The router is mostly deterministic script; the template is deferred until a second instance defines its item type and sidecar schema. |
+| **the plan-registry pair** — a deterministic conformance check over every plan and progress doc (repo-owned mirrors and organisation-owned plans on one schema) → staleness → append-only feedback files to the repo owners → organisation plans handed to a create / update / review skill that cites every date, keeps a baseline and logs each slip (S115–S119) | named, not built | `project-plan`, `progress-check` | Proven on one instance only, on its day of introduction; the template is extracted once update and review cycles show which steps stay judgment. |
 | `clip` — cut web-efficient looping clips from source video | instance-local | — | Company-product utility, not knowledge-OS workflow. |
 | `web-qa` — drive the public site in a browser to walk flows / check responsive | instance-local | — | Company-product utility, not knowledge-OS workflow. |
 
