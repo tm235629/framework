@@ -782,6 +782,15 @@ Context: the author accepted a drafted text for now, named the card that carries
 | S181 | **Content added on request is marked for checking** | Asked to find more applications, the script added the one that the company's own white paper names in the same step as an existing item, and one legend line. Both are listed to the author as additions to confirm; items without a basis for their position in his material were not added. |
 | S182 | **One intake script per category** | Two more slides were taken from a colleague's deck (market sectors, a product page). A table used for layout becomes text boxes and thin grey rules, a red banner a light grey one, two screenshots stand in one card. The source deck was read from a scratch copy and not changed. |
 | S183 | **An open file is copied, never written** | The author's build was open and newer than the last build. It was copied with shared read access, compared with the last build, and the new build was saved under a new name beside it. |
+
+## Decided (session 40, 2026-11-16 — mot-sync batch 62 prep decisions; S165-S166 recovered 2026-11-23 from the Metaoptics1 OneDrive conflict copy)
+
+Context: before the 20261117 finalize, Tobias answered the open items from the batch-61 run summary in one interactive batch (`__Operations/Documentation/20261117/_PREP_NOTES.md`, decisions 43-54). Note: the IDs S165-S168 of this table repeat IDs of the slide-template sessions above (two machines wrote on 16 Nov); cite these four with "mot-sync batch 62".
+
+| # | Decision / deliverable | Resolution |
+|---|----------|------------|
+| S165 | **Purchase orders are filed with the company they concern** | The `purchase-orders` skill said `__Documents/PO/`; the ledger precedent and Rule 4 file POs, quotations and invoices in the supplier's (or customer's) project folder under `Documentation/Commercial/` (quotations `Documentation/Quotations/`). Tobias chose the supplier folder (16 Nov). The skill now says so; `__Documents/PO/` keeps the purchase-list generator and legacy files, which are not moved without a decision. |
+| S166 | **`recording-lang-check.py` is allow-listed** | The read-only language check runs before every transcription; its `.claude/settings.json` allow-list line (blocked by the auto-mode classifier on 10 Nov) was added on Tobias's go-ahead (16 Nov). |
 | S167 | **A delta's `who` is the external actor, never the recipient** | Six batch-62 deltas named the recipient of an MOT-sent mail as `who`. `mot-sync/steps/_contracts.md` now defines it: the external person who said or did it; a fact from an MOT-sent mail carries no `who`. Fixes touch the summary delta and the Overview line together, with the marker hash kept in step (learning 2026-10-19). |
 | S168 | **The orchestrator waits on workflow journals in bounded foreground loops** | Batch 62's background-task notifications arrived 17 h late with no system sleep. At critical boundaries the orchestrator polls `journal.jsonl` result counts (≤ 10 min per call) instead of ending its turn on a notification; a slipped publish time is recorded as a dated run note in `_PREP_NOTES.md`. |
 
@@ -799,3 +808,26 @@ Context: the author asked to retire the first template set (assuming its content
 | S189 | **Release = version in the name, root folder, one README** | Master and libraries carry `v1.0`; reports sit in `_reports/`; the pilot folder and the first set went to `_superseded/` with a banner on the pilot state file; a short README holds what is there, how a new version is made and the open points. The temporary state file is retired, not deleted. |
 | S190 | **A file open in the author's program is not moved** | His open build stayed where it was; the release was built from a shared-read copy, and the leftover folder is named as an open point. |
 | S169 | **`ledger-append.py --header-only` repairs an already-recorded batch** | Batch 62's `rows.json` omitted `last_processed_date` / `next_processing`, so the after-steps chain recorded the batch but left STATE at the previous processing point; a re-run was refused as a duplicate (batch = idempotency key). The new flag replaces only the Last-processed and Next-processing lines (and adds porting rows the batch lacks) for a batch already in the tracker, keeping the tracker script-written. |
+
+## Decided (session 43, 2026-11-23 — four layouts the author flagged become linter checks; two older rules reconciled)
+
+Context: in a deck review the author named four layouts that the linter scored 95–100 and asked that they be flagged from now on, each with a concrete suggestion.
+
+| # | Decision / deliverable | Resolution |
+|---|---|---|
+| S191 | **A free list is measured against the block beside it** | A list outside a card that stands beside a taller picture, table or card column must start on the block's top and end near its bottom; the message gives the free height and the remedies in order (align, expand or split points, spread). The tier's tolerance for an empty area does not hide it. |
+| S192 | **A table with slack is flagged with what would fit** | Rows broken by hand that fit on one line, a table over neighbouring slides whose rows fit on one slide, and a wide column mostly empty are reported with the height saved and the width needed. Two-level cells (two sizes in one cell) are left alone. A one-line cell is no longer a "sentence": the two rules contradicted each other on the repaired slide. |
+| S193 | **A picture beside over-wide cards can grow; bullets in tiles stay on one line** | The check gives the width the cards can give up and the size the picture reaches; wrapping bullets are counted with the tile width that would hold them. Mild deductions: these are hints, the render decides. |
+| S194 | **Row headers are not siblings of the tiles they head** | A leftmost field with the table-header fill heads its row and is left out of the label comparison; differences among the tiles themselves are still reported. A new rule is accepted only after the unchanged deck, the repaired slides and both libraries have been linted and every new flag is defended. |
+
+## Decided (session 44, 2026-11-23 — mot-sync batch 63: generic literature client, voice-bank rule, workflow scripts kept with the skill)
+
+Context: the 20261124 finalize ran unattended on Tobias's decisions 55-60 of 23 Nov (`__Operations/Documentation/20261124/_PREP_NOTES.md`). Four process changes came out of the run.
+
+| # | Decision / deliverable | Resolution |
+|---|----------|------------|
+| S195 | **The literature router sends no personal address** | `literature-preflight.py` identified itself to Crossref with the owner's e-mail, which the privacy hook blocked (batch 62: router not run). Tobias chose the generic client (decision 58). The script now sends `literature-preflight/1.0`; a contact is added only when the operator sets the env variable `MOT_CROSSREF_CONTACT` himself. |
+| S196 | **arXiv DOIs are reported as unverified, not as not found** | Crossref answers 404 for every `10.48550/` DOI (they are registered with DataCite), so 16 prepared arXiv papers fell out of the fast path and an agent had to re-run with `--no-verify-doi`. The router now skips Crossref for that prefix and adds `WARN doi_unverified` (unknown is not pass; the item stays fast-path). |
+| S197 | **Parallel video agents do not enrol speakers** | Two agents writing `voicebank.json` at once can lose entries. With more than one video agent in flight each returns enrol proposals; the orchestrator enrols them one by one after the last agent. Rule added to `mot-sync/steps/5-video.md`. |
+| S198 | **The last run's workflow scripts live in the skill folder** | The seven workflow scripts of a finalize sat only in session scratch. They are now kept in `.agents/skills/mot-sync/workflows/` with a README (args, run values to change) and are overwritten after each finalize; `SKILL.md` points to them in one sentence (byte budget, S104). |
+| S199 | **A renamed project folder is repointed in summaries and meeting records by script** | A folder rename outside the pipeline left 198 historical deltas invalid. The exact old prefix is replaced in `__temp/mails/mail-summaries/` and `Meeting_Records/` only (targets checked; frozen files untouched), then `deltas-collect` must report `invalid=0`. Lesson recorded in `Learnings/workflow_orchestration.md` (2026-11-23). |
